@@ -1,6 +1,6 @@
 # Cortex Marketing
 
-Draft social posts for your brands from Claude, ChatGPT, Codex or Cursor. Describe a post in a sentence and your assistant saves it as a draft in your Cortex Marketing workspace: the caption, your saved brand artwork, or a new image, carousel or video prepared in Cortex Studio. You can find and edit earlier drafts from any session.
+Draft social posts for your brands from Claude, ChatGPT, Codex, Cursor or Grok Bot. Describe a post in a sentence and your assistant saves it as a draft in your Cortex Marketing workspace: the caption, your saved brand artwork, or a new image, carousel or video prepared in Cortex Studio. You can find and edit earlier drafts from any session.
 
 Nothing is scheduled or published from your assistant. Your team reviews and publishes each post in Cortex.
 
@@ -16,6 +16,15 @@ You need a Cortex Marketing account. Start at [marketing.cortexkernel.com](https
 ```
 
 Then run `/mcp`, choose `cortex` and sign in with your Cortex account.
+
+**Grok Bot**
+
+In **Connect apps**, choose **Add a custom connector**, then **Remote HTTPS**:
+
+- Server URL: `https://marketing-api.cortexkernel.com/mcp`
+- OAuth Client ID: `client_01M8PAK28N0W6VZ42407FGDZQZ`
+
+Choose **Add plugin** and sign in with your Cortex account.
 
 **Claude, ChatGPT, Codex and Cursor apps:** follow the steps for your assistant at [marketing.cortexkernel.com/mcp](https://marketing.cortexkernel.com/mcp).
 
