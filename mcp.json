@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cortex": {
+      "type": "streamable-http",
+      "url": "https://marketing-api.cortexkernel.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": { "mode": "provided", "clientId": "client_01M8KVQMS0Z1PRETZV5JFAATR7", "tokenEndpointAuthMethod": "none" },
+            "baseScopes": ["marketing.read", "marketing.drafts.write", "marketing.studio.prepare"]
+          }
+        }
+      }
+    }
+  }
+}

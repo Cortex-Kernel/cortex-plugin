@@ -1,0 +1,13 @@
+{
+  "name": "cortex",
+  "description": "Cortex Kernel plugins",
+  "owner": { "name": "Cortex Kernel", "url": "https://cortexkernel.com" },
+  "plugins": [
+    {
+      "name": "cortex-marketing",
+      "source": "./",
+      "description": "Draft on-brand posts, artwork and videos in Cortex Marketing from your assistant.",
+      "category": "productivity"
+    }
+  ]
+}

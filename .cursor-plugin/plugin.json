@@ -1,0 +1,33 @@
+{
+  "name": "cortex-marketing",
+  "version": "1.0.0",
+  "description": "Draft posts for your brands in Cortex Marketing: captions, your saved artwork, and new images, carousels and videos prepared in Cortex Studio. Your team reviews and publishes in Cortex.",
+  "author": {
+    "name": "Cortex Kernel"
+  },
+  "homepage": "https://marketing.cortexkernel.com/mcp",
+  "repository": "https://github.com/Cortex-Kernel/cortex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "social media",
+    "content",
+    "brand",
+    "posts"
+  ],
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": {
+    "cortex": {
+      "url": "https://marketing-api.cortexkernel.com/mcp",
+      "auth": {
+        "CLIENT_ID": "client_01M8KVQNC85N26WFXCZVTBKEKT",
+        "scopes": [
+          "marketing.read",
+          "marketing.drafts.write",
+          "marketing.studio.prepare"
+        ]
+      }
+    }
+  }
+}

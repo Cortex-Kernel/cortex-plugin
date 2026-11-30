@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cortex-marketing",
+  "version": "1.0.0",
+  "description": "Draft posts for your brands in Cortex Marketing: captions, your saved artwork, and new images, carousels and videos prepared in Cortex Studio. Your team reviews and publishes in Cortex.",
+  "author": {
+    "name": "Cortex Kernel",
+    "url": "https://cortexkernel.com"
+  },
+  "homepage": "https://marketing.cortexkernel.com/mcp",
+  "repository": "https://github.com/Cortex-Kernel/cortex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "social media",
+    "content",
+    "brand",
+    "posts"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/cortex-marketing/SKILL.md",
+      "interface": {
+        "displayName": "Cortex Marketing",
+        "shortDescription": "On-brand posts from one line",
+        "longDescription": "Describe a post in one sentence and your assistant saves it as a draft in your Cortex Marketing workspace, for the brand you choose: the caption, your saved brand artwork, or a new image, carousel or video prepared in Cortex Studio. Find, reopen and edit earlier drafts from any session. Nothing is scheduled or published from here: your team reviews and publishes each post in Cortex. Requires a Cortex Marketing account.",
+        "developerName": "Cortex Kernel",
+        "category": "Productivity",
+        "capabilities": [
+          "Draft social posts",
+          "Reuse brand artwork",
+          "Prepare images and videos"
+        ],
+        "websiteURL": "https://marketing.cortexkernel.com/mcp",
+        "supportURL": "https://github.com/Cortex-Kernel/cortex-plugin/issues",
+        "privacyPolicyURL": "https://cortexkernel.com/privacy",
+        "termsOfServiceURL": "https://cortexkernel.com/terms",
+        "defaultPrompt": [
+          "Draft a LinkedIn post about our launch with Cortex.",
+          "Find my Cortex drafts about the summer campaign.",
+          "Make an Instagram carousel draft from our latest blog post."
+        ],
+        "brandColor": "#6937E6",
+        "brandColorDark": "#B79CFF",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}
