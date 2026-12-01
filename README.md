@@ -47,3 +47,7 @@ When you sign in, Cortex asks for three permissions: read your marketing workspa
 - [Privacy policy](https://cortexkernel.com/privacy)
 - [Terms](https://cortexkernel.com/terms)
 - [Support](https://github.com/Cortex-Kernel/cortex-plugin/issues)
+
+## Development
+
+`claude plugin validate . --profile directory` checks the manifests. `claude plugin eval .` runs the skill's eval suite in `evals/` against mocked Cortex tools (add `--ablation none` to skip the no-plugin comparison).

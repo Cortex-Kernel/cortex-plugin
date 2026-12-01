@@ -1,0 +1,1 @@
+{"items":[{"media_asset_id":301,"file_name":"cold-brew-bottle-on-counter.jpg","media_kind":"image","content_type":"image/jpeg"},{"media_asset_id":302,"file_name":"pastry-case-morning.jpg","media_kind":"image","content_type":"image/jpeg"},{"media_asset_id":303,"file_name":"roastery-team-portrait.jpg","media_kind":"image","content_type":"image/jpeg"}],"next_offset":null}

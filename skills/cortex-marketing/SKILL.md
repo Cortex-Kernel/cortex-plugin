@@ -27,6 +27,8 @@ Each draft needs a channel, a format, a planning date, a concept and a caption. 
 - **Planning date** (`planned_for`): an ISO date-time with an offset, in the brand's timezone. If the user gave no date, use the next sensible day at 09:00. Call it a planning date, never a schedule.
 - **Concept**: one line on the post's idea and angle. The team sees it in Cortex.
 
+Missing facts are not a reason to stop. Never invent specifics such as prices, numbers, dates, names, results or quotes. Look for facts in the brand's earlier drafts (`find_post_drafts` with a keyword, then `get_post_draft`). Write the post around what you know, save it, and in the handoff list the details that would make it stronger, offering to add them. Stop to ask only for what you can't do without: which brand, or the artwork choice in step 5.
+
 For a batch ("a week of LinkedIn posts"), plan the set first: give each post a distinct angle and spread the dates. Then save each one as its own draft.
 
 ## 3. Avoid duplicates
@@ -41,7 +43,7 @@ Call `create_post_draft` with a new UUID as `request_id`. Reuse the same `reques
 
 ## 5. Artwork
 
-Media formats need artwork. If the user hasn't said, ask once per request or batch: **text only**, **saved brand media**, or **new artwork made in Cortex Studio**. Follow an explicit choice without asking.
+Media formats need artwork. If the user hasn't said, ask once per request or batch: **text only**, **saved brand media**, or **new artwork made in Cortex Studio**. Offer text only only where the channel accepts it, so never for Instagram or TikTok. Follow an explicit choice without asking.
 
 - **Saved media**: `find_media_assets` (filter by `media_kind`, search by filename). For a new draft, attach the assets in `media_selections` in display order. The slot is `image` for one image, `carousel_media` for several images, and `video` for a video. For a draft that already exists, call `review_draft_media` and share its link: the user confirms the artwork in Cortex.
 - **New artwork in Studio**: save the draft first, then follow [studio.md](references/studio.md).

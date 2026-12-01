@@ -1,0 +1,1640 @@
+{
+ "tools": [
+  {
+   "name": "list_brands",
+   "title": "List brands",
+   "description": "List the brands accessible through this connection's account.",
+   "inputSchema": {
+    "properties": {
+     "limit": {
+      "default": 20,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+     }
+    },
+    "title": "list_brandsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "$defs": {
+     "BrandSummary": {
+      "properties": {
+       "brand_id": {
+        "title": "Brand Id",
+        "type": "integer"
+       },
+       "name": {
+        "title": "Name",
+        "type": "string"
+       },
+       "timezone": {
+        "title": "Timezone",
+        "type": "string"
+       },
+       "status": {
+        "title": "Status",
+        "type": "string"
+       }
+      },
+      "required": [
+       "brand_id",
+       "name",
+       "timezone",
+       "status"
+      ],
+      "title": "BrandSummary",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/$defs/BrandSummary"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_offset": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Offset"
+     },
+     "selected_brand_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selected Brand Id"
+     },
+     "next_action": {
+      "enum": [
+       "use_selected_brand",
+       "choose_brand",
+       "open_brand_setup",
+       "request_brand_access"
+      ],
+      "title": "Next Action",
+      "type": "string"
+     },
+     "setup_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Setup Url"
+     }
+    },
+    "required": [
+     "items",
+     "next_offset",
+     "selected_brand_id",
+     "next_action"
+    ],
+    "title": "BrandPage",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "find_media_assets",
+   "title": "Find brand media",
+   "description": "Find saved brand library assets by filename and kind. Use media_asset_id to attach existing artwork.\nFor new artwork ask whether to make an image, video or carousel in Cortex Studio.",
+   "inputSchema": {
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "search": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Search"
+     },
+     "media_kind": {
+      "anyOf": [
+       {
+        "enum": [
+         "image",
+         "video",
+         "audio"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Media Kind"
+     },
+     "limit": {
+      "default": 20,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "brand_id"
+    ],
+    "title": "find_media_assetsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "$defs": {
+     "AssetSummary": {
+      "properties": {
+       "media_asset_id": {
+        "title": "Media Asset Id",
+        "type": "integer"
+       },
+       "file_name": {
+        "title": "File Name",
+        "type": "string"
+       },
+       "media_kind": {
+        "enum": [
+         "image",
+         "video",
+         "audio"
+        ],
+        "title": "Media Kind",
+        "type": "string"
+       },
+       "content_type": {
+        "title": "Content Type",
+        "type": "string"
+       }
+      },
+      "required": [
+       "media_asset_id",
+       "file_name",
+       "media_kind",
+       "content_type"
+      ],
+      "title": "AssetSummary",
+      "type": "object"
+     }
+    },
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/$defs/AssetSummary"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_offset": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Offset"
+     }
+    },
+    "required": [
+     "items",
+     "next_offset"
+    ],
+    "title": "Page[AssetSummary]",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "find_post_drafts",
+   "title": "Find post drafts",
+   "description": "Find saved post drafts by concept or caption in one brand, newest ID first.",
+   "inputSchema": {
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "search": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Search"
+     },
+     "limit": {
+      "default": 20,
+      "maximum": 50,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "brand_id"
+    ],
+    "title": "find_post_draftsArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "$defs": {
+     "ContentFormat": {
+      "enum": [
+       "text_post",
+       "link_post",
+       "single_image",
+       "multi_image",
+       "video"
+      ],
+      "title": "ContentFormat",
+      "type": "string"
+     },
+     "DraftSummary": {
+      "properties": {
+       "content_id": {
+        "title": "Content Id",
+        "type": "integer"
+       },
+       "brand_id": {
+        "title": "Brand Id",
+        "type": "integer"
+       },
+       "revision": {
+        "title": "Revision",
+        "type": "integer"
+       },
+       "concept": {
+        "title": "Concept",
+        "type": "string"
+       },
+       "target_channel": {
+        "$ref": "#/$defs/SocialChannel"
+       },
+       "format": {
+        "$ref": "#/$defs/ContentFormat"
+       },
+       "planned_for": {
+        "format": "date-time",
+        "title": "Planned For",
+        "type": "string"
+       },
+       "status": {
+        "const": "draft",
+        "title": "Status",
+        "type": "string"
+       },
+       "editor_url": {
+        "title": "Editor Url",
+        "type": "string"
+       },
+       "studio_url": {
+        "description": "Open this draft in Cortex Studio to select references and a format.",
+        "title": "Studio Url",
+        "type": "string"
+       }
+      },
+      "required": [
+       "content_id",
+       "brand_id",
+       "revision",
+       "concept",
+       "target_channel",
+       "format",
+       "planned_for",
+       "status",
+       "editor_url",
+       "studio_url"
+      ],
+      "title": "DraftSummary",
+      "type": "object"
+     },
+     "SocialChannel": {
+      "enum": [
+       "instagram",
+       "linkedin",
+       "facebook",
+       "tiktok",
+       "twitter"
+      ],
+      "title": "SocialChannel",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/$defs/DraftSummary"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_offset": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Offset"
+     }
+    },
+    "required": [
+     "items",
+     "next_offset"
+    ],
+    "title": "Page[DraftSummary]",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_post_draft",
+   "title": "Read a post draft",
+   "description": "Read one draft, its saved attachments and which media its channel supports.\nSet include_studio to true to recover linked projects, generation status, ordered retained outputs\nand attachment status in a new session. For a local file, share the requested studio_reference_url.\nThe Film Director link opens a standalone film. Once an export is saved in the library,\nuse review_draft_media to add it to this draft.\n",
+   "inputSchema": {
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "content_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "include_studio": {
+      "default": false,
+      "title": "Include Studio",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "brand_id",
+     "content_id"
+    ],
+    "title": "get_post_draftArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "$defs": {
+     "Attachment": {
+      "additionalProperties": false,
+      "properties": {
+       "media_asset_id": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Media Asset Id",
+        "type": "integer"
+       },
+       "slot": {
+        "enum": [
+         "image",
+         "video",
+         "cover",
+         "carousel_media"
+        ],
+        "title": "Slot",
+        "type": "string"
+       },
+       "position": {
+        "anyOf": [
+         {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Position"
+       }
+      },
+      "required": [
+       "media_asset_id",
+       "slot"
+      ],
+      "title": "Attachment",
+      "type": "object"
+     },
+     "ContentFormat": {
+      "enum": [
+       "text_post",
+       "link_post",
+       "single_image",
+       "multi_image",
+       "video"
+      ],
+      "title": "ContentFormat",
+      "type": "string"
+     },
+     "DraftMediaProject": {
+      "properties": {
+       "project_id": {
+        "title": "Project Id",
+        "type": "integer"
+       },
+       "title": {
+        "title": "Title",
+        "type": "string"
+       },
+       "studio_url": {
+        "title": "Studio Url",
+        "type": "string"
+       },
+       "phase": {
+        "$ref": "#/$defs/StudioPhase"
+       },
+       "recovery_action": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Recovery Action"
+       },
+       "workflow": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Workflow"
+       },
+       "ready_asset_ids": {
+        "items": {
+         "type": "integer"
+        },
+        "title": "Ready Asset Ids",
+        "type": "array"
+       },
+       "expected_outputs": {
+        "title": "Expected Outputs",
+        "type": "integer"
+       },
+       "attached_asset_ids": {
+        "items": {
+         "type": "integer"
+        },
+        "title": "Attached Asset Ids",
+        "type": "array"
+       },
+       "attached": {
+        "title": "Attached",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "project_id",
+       "title",
+       "studio_url",
+       "phase",
+       "recovery_action",
+       "workflow",
+       "ready_asset_ids",
+       "expected_outputs",
+       "attached_asset_ids",
+       "attached"
+      ],
+      "title": "DraftMediaProject",
+      "type": "object"
+     },
+     "MediaDestination": {
+      "properties": {
+       "format": {
+        "$ref": "#/$defs/ContentFormat"
+       },
+       "supported": {
+        "title": "Supported",
+        "type": "boolean"
+       },
+       "max_items": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Max Items"
+       },
+       "reason": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Reason"
+       }
+      },
+      "required": [
+       "format",
+       "supported"
+      ],
+      "title": "MediaDestination",
+      "type": "object"
+     },
+     "SocialChannel": {
+      "enum": [
+       "instagram",
+       "linkedin",
+       "facebook",
+       "tiktok",
+       "twitter"
+      ],
+      "title": "SocialChannel",
+      "type": "string"
+     },
+     "StudioPhase": {
+      "enum": [
+       "planning",
+       "ready",
+       "generating",
+       "completed",
+       "failed",
+       "canceled"
+      ],
+      "title": "StudioPhase",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "content_id": {
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "brand_id": {
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "concept": {
+      "title": "Concept",
+      "type": "string"
+     },
+     "target_channel": {
+      "$ref": "#/$defs/SocialChannel"
+     },
+     "format": {
+      "$ref": "#/$defs/ContentFormat"
+     },
+     "planned_for": {
+      "format": "date-time",
+      "title": "Planned For",
+      "type": "string"
+     },
+     "status": {
+      "const": "draft",
+      "title": "Status",
+      "type": "string"
+     },
+     "editor_url": {
+      "title": "Editor Url",
+      "type": "string"
+     },
+     "studio_url": {
+      "description": "Open this draft in Cortex Studio to select references and a format.",
+      "title": "Studio Url",
+      "type": "string"
+     },
+     "media_destinations": {
+      "items": {
+       "$ref": "#/$defs/MediaDestination"
+      },
+      "title": "Media Destinations",
+      "type": "array"
+     },
+     "studio_projects": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/$defs/DraftMediaProject"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Recent projects for this draft, newest first. Null without brand media access.",
+      "title": "Studio Projects"
+     },
+     "studio_reference_urls": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Open the requested format and use Studio's upload for files from this device.",
+      "propertyNames": {
+       "enum": [
+        "image",
+        "video",
+        "carousel"
+       ]
+      },
+      "title": "Studio Reference Urls",
+      "type": "object"
+     },
+     "film_director_url": {
+      "description": "Start a separate multi-shot film with the brand\u2019s Studio Director.",
+      "title": "Film Director Url",
+      "type": "string"
+     },
+     "caption": {
+      "title": "Caption",
+      "type": "string"
+     },
+     "hashtags": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Hashtags",
+      "type": "array"
+     },
+     "media_selections": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/$defs/Attachment"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ordered attachment references, or null when media access is unavailable.",
+      "title": "Media Selections"
+     }
+    },
+    "required": [
+     "content_id",
+     "brand_id",
+     "revision",
+     "concept",
+     "target_channel",
+     "format",
+     "planned_for",
+     "status",
+     "editor_url",
+     "studio_url",
+     "media_destinations",
+     "studio_projects",
+     "studio_reference_urls",
+     "film_director_url",
+     "caption",
+     "hashtags",
+     "media_selections"
+    ],
+    "title": "DraftDetail",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "create_post_draft",
+   "title": "Create a post draft",
+   "description": "Save a draft for human review. planned_for is a planning date with timezone.\nGenerate a new request_id per intended draft and reuse it with identical input on retries.\nIf the user hasn't chosen media, ask once per brief or batch: keep it text-only, use saved\nbrand media, or make an image, video or carousel in Cortex Studio? Follow an explicit choice.\nFor Studio, save the draft and call get_post_draft for each channel's formats and limits before\noffering generation. When the same artwork suits several drafts, offer to make it once, then\nuse review_draft_media for each remaining draft. For a local reference use studio_reference_urls\nand tell the user to upload that exact file. Do not substitute a lookalike or claim it was attached.\nFor a multi-shot film, use film_director_url and explain that the film opens separately.\nAttach saved assets in display order. This action never schedules or publishes.\n",
+   "inputSchema": {
+    "$defs": {
+     "Attachment": {
+      "additionalProperties": false,
+      "properties": {
+       "media_asset_id": {
+        "maximum": 2147483647,
+        "minimum": 1,
+        "title": "Media Asset Id",
+        "type": "integer"
+       },
+       "slot": {
+        "enum": [
+         "image",
+         "video",
+         "cover",
+         "carousel_media"
+        ],
+        "title": "Slot",
+        "type": "string"
+       },
+       "position": {
+        "anyOf": [
+         {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Position"
+       }
+      },
+      "required": [
+       "media_asset_id",
+       "slot"
+      ],
+      "title": "Attachment",
+      "type": "object"
+     },
+     "ContentFormat": {
+      "enum": [
+       "text_post",
+       "link_post",
+       "single_image",
+       "multi_image",
+       "video"
+      ],
+      "title": "ContentFormat",
+      "type": "string"
+     },
+     "SocialChannel": {
+      "enum": [
+       "instagram",
+       "linkedin",
+       "facebook",
+       "tiktok",
+       "twitter"
+      ],
+      "title": "SocialChannel",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+     },
+     "concept": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Concept",
+      "type": "string"
+     },
+     "caption": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Caption",
+      "type": "string"
+     },
+     "target_channel": {
+      "$ref": "#/$defs/SocialChannel"
+     },
+     "format": {
+      "$ref": "#/$defs/ContentFormat"
+     },
+     "planned_for": {
+      "format": "date-time",
+      "title": "Planned For",
+      "type": "string"
+     },
+     "link_url": {
+      "anyOf": [
+       {
+        "format": "uri",
+        "maxLength": 2083,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Link Url"
+     },
+     "hashtags": {
+      "anyOf": [
+       {
+        "items": {
+         "maxLength": 100,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 30,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Hashtags"
+     },
+     "media_selections": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/$defs/Attachment"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Media Selections"
+     }
+    },
+    "required": [
+     "brand_id",
+     "request_id",
+     "concept",
+     "caption",
+     "target_channel",
+     "format",
+     "planned_for"
+    ],
+    "title": "create_post_draftArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "$defs": {
+     "ContentFormat": {
+      "enum": [
+       "text_post",
+       "link_post",
+       "single_image",
+       "multi_image",
+       "video"
+      ],
+      "title": "ContentFormat",
+      "type": "string"
+     },
+     "SocialChannel": {
+      "enum": [
+       "instagram",
+       "linkedin",
+       "facebook",
+       "tiktok",
+       "twitter"
+      ],
+      "title": "SocialChannel",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "content_id": {
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "brand_id": {
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "concept": {
+      "title": "Concept",
+      "type": "string"
+     },
+     "target_channel": {
+      "$ref": "#/$defs/SocialChannel"
+     },
+     "format": {
+      "$ref": "#/$defs/ContentFormat"
+     },
+     "planned_for": {
+      "format": "date-time",
+      "title": "Planned For",
+      "type": "string"
+     },
+     "status": {
+      "const": "draft",
+      "title": "Status",
+      "type": "string"
+     },
+     "editor_url": {
+      "title": "Editor Url",
+      "type": "string"
+     },
+     "studio_url": {
+      "description": "Open this draft in Cortex Studio to select references and a format.",
+      "title": "Studio Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "content_id",
+     "brand_id",
+     "revision",
+     "concept",
+     "target_channel",
+     "format",
+     "planned_for",
+     "status",
+     "editor_url",
+     "studio_url"
+    ],
+    "title": "DraftSummary",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "update_post_draft",
+   "title": "Edit a draft caption",
+   "description": "Replace the caption of a saved draft, preserving artwork. On conflict, reread the draft\nand review the current caption before submitting another change. When asked for new artwork,\noffer prepare_draft_media for an image, video or carousel in Cortex Studio.\n",
+   "inputSchema": {
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "content_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "expected_revision": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Expected Revision",
+      "type": "integer"
+     },
+     "caption": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Caption",
+      "type": "string"
+     }
+    },
+    "required": [
+     "brand_id",
+     "content_id",
+     "expected_revision",
+     "caption"
+    ],
+    "title": "update_post_draftArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "$defs": {
+     "ContentFormat": {
+      "enum": [
+       "text_post",
+       "link_post",
+       "single_image",
+       "multi_image",
+       "video"
+      ],
+      "title": "ContentFormat",
+      "type": "string"
+     },
+     "SocialChannel": {
+      "enum": [
+       "instagram",
+       "linkedin",
+       "facebook",
+       "tiktok",
+       "twitter"
+      ],
+      "title": "SocialChannel",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "content_id": {
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "brand_id": {
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "revision": {
+      "title": "Revision",
+      "type": "integer"
+     },
+     "concept": {
+      "title": "Concept",
+      "type": "string"
+     },
+     "target_channel": {
+      "$ref": "#/$defs/SocialChannel"
+     },
+     "format": {
+      "$ref": "#/$defs/ContentFormat"
+     },
+     "planned_for": {
+      "format": "date-time",
+      "title": "Planned For",
+      "type": "string"
+     },
+     "status": {
+      "const": "draft",
+      "title": "Status",
+      "type": "string"
+     },
+     "editor_url": {
+      "title": "Editor Url",
+      "type": "string"
+     },
+     "studio_url": {
+      "description": "Open this draft in Cortex Studio to select references and a format.",
+      "title": "Studio Url",
+      "type": "string"
+     }
+    },
+    "required": [
+     "content_id",
+     "brand_id",
+     "revision",
+     "concept",
+     "target_channel",
+     "format",
+     "planned_for",
+     "status",
+     "editor_url",
+     "studio_url"
+    ],
+    "title": "DraftSummary",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": true,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "prepare_draft_media",
+   "title": "Prepare Studio media",
+   "description": "Prepare an image (one visual), carousel (ordered slides), or direct video (a moving scene)\nfor an existing draft in Cortex Studio. Ask whether the user wants Studio if they haven't\nchosen it. Use the selected brand's direction, exact copy and reference IDs. If reference review\nis needed, share the returned link with the saved photos selected. For files on the user's device,\nget_post_draft supplies per-format Studio upload links. For films use the standalone Film Director.\nReuse the same request_id and plan on retry. Share the project link and any current credit quote.\nThe user chooses Make it in Studio, then reviews the media in the post editor. Check get_post_draft\nwith include_studio before claiming work is complete. Preparing alone generates no media.\n",
+   "inputSchema": {
+    "$defs": {
+     "DirectVideoPlan": {
+      "additionalProperties": false,
+      "description": "Director prompt for the exact direct model selected by the user.",
+      "properties": {
+       "workflow": {
+        "const": "direct_video",
+        "description": "The fixed direct-video discriminator.",
+        "title": "Workflow",
+        "type": "string"
+       },
+       "model": {
+        "$ref": "#/$defs/RunwayVideoModel",
+        "description": "User-selected direct model; never agent-selected."
+       },
+       "opening_frame_prompt": {
+        "anyOf": [
+         {
+          "maxLength": 3500,
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "For a first-frame-only model with character references: describe only the visible opening scene, never the sheet or later action. Otherwise null.",
+        "title": "Opening Frame Prompt"
+       },
+       "prompt": {
+        "description": "Complete creative prompt written for the selected model.",
+        "maxLength": 20000,
+        "minLength": 1,
+        "title": "Prompt",
+        "type": "string"
+       },
+       "reference_asset_ids": {
+        "description": "Authorized image IDs in the user-selected order.",
+        "items": {
+         "type": "integer"
+        },
+        "maxItems": 30,
+        "title": "Reference Asset Ids",
+        "type": "array"
+       },
+       "duration_seconds": {
+        "description": "User-selected output duration.",
+        "maximum": 30,
+        "minimum": 1,
+        "title": "Duration Seconds",
+        "type": "integer"
+       },
+       "ratio": {
+        "$ref": "#/$defs/VideoAspectRatio",
+        "description": "User-selected aspect ratio."
+       },
+       "resolution": {
+        "$ref": "#/$defs/VideoResolution",
+        "description": "User-selected output resolution."
+       },
+       "audio": {
+        "description": "Explicit generated-audio setting when the model offers one.",
+        "title": "Audio",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "workflow",
+       "model",
+       "prompt",
+       "duration_seconds",
+       "ratio",
+       "resolution",
+       "audio"
+      ],
+      "title": "DirectVideoPlan",
+      "type": "object"
+     },
+     "ImageModel": {
+      "enum": [
+       "segmind/flux-3-klein",
+       "segmind/ideogram-4.6",
+       "segmind/krea-3",
+       "segmind/kling-v3-image",
+       "segmind/gpt-image-2.6-flare",
+       "segmind/gpt-image-2.6-sunburst",
+       "bytedance/seedream/v5/flash",
+       "google/nano-banana-2.1"
+      ],
+      "title": "ImageModel",
+      "type": "string"
+     },
+     "ImagePlan": {
+      "additionalProperties": false,
+      "properties": {
+       "workflow": {
+        "enum": [
+         "image",
+         "carousel"
+        ],
+        "title": "Workflow",
+        "type": "string"
+       },
+       "model": {
+        "$ref": "#/$defs/ImageModel"
+       },
+       "ratio": {
+        "enum": [
+         "1:1",
+         "16:9",
+         "9:16"
+        ],
+        "title": "Ratio",
+        "type": "string"
+       },
+       "reference_asset_ids": {
+        "items": {
+         "type": "integer"
+        },
+        "maxItems": 4,
+        "title": "Reference Asset Ids",
+        "type": "array"
+       },
+       "palette": {
+        "description": "Chosen colors as #RRGGBB hex values; empty when the brief needs no fixed palette.",
+        "items": {
+         "pattern": "^#[0-9a-fA-F]{6}$",
+         "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 0,
+        "title": "Palette",
+        "type": "array"
+       },
+       "style": {
+        "description": "Describe the visual style in 300 characters or fewer.",
+        "maxLength": 350,
+        "minLength": 1,
+        "title": "Style",
+        "type": "string"
+       },
+       "layout_rules": {
+        "items": {
+         "maxLength": 300,
+         "minLength": 1,
+         "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 0,
+        "title": "Layout Rules",
+        "type": "array"
+       },
+       "slides": {
+        "items": {
+         "$ref": "#/$defs/ImageSlide"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "title": "Slides",
+        "type": "array"
+       }
+      },
+      "required": [
+       "workflow",
+       "model",
+       "ratio",
+       "palette",
+       "style",
+       "layout_rules",
+       "slides"
+      ],
+      "title": "ImagePlan",
+      "type": "object"
+     },
+     "ImageSlide": {
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "maxLength": 100,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+       },
+       "purpose": {
+        "maxLength": 240,
+        "minLength": 1,
+        "title": "Purpose",
+        "type": "string"
+       },
+       "visible_text": {
+        "description": "Exact visible copy; empty for artwork-only imagery.",
+        "maxLength": 400,
+        "title": "Visible Text",
+        "type": "string"
+       },
+       "prompt": {
+        "description": "Concrete visual concept and composition for this slide.",
+        "maxLength": 3500,
+        "minLength": 1,
+        "title": "Prompt",
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "purpose",
+       "visible_text",
+       "prompt"
+      ],
+      "title": "ImageSlide",
+      "type": "object"
+     },
+     "RunwayVideoModel": {
+      "description": "fal-routed model IDs accepted by the direct Studio surface.",
+      "enum": [
+       "seedance2_5",
+       "h3_max",
+       "h3_max_turbo",
+       "kling4",
+       "kling4_flash",
+       "gemini_omni_flash_1_2"
+      ],
+      "title": "RunwayVideoModel",
+      "type": "string"
+     },
+     "StudioPlan": {
+      "additionalProperties": false,
+      "description": "Immutable Director output staged before approval.",
+      "properties": {
+       "schema_version": {
+        "const": "runway.studio.v2",
+        "default": "runway.studio.v2",
+        "description": "Cortex plan contract version.",
+        "title": "Schema Version",
+        "type": "string"
+       },
+       "runway_version": {
+        "const": "2026-06",
+        "default": "2026-06",
+        "description": "Pinned Runway recipe version.",
+        "title": "Runway Version",
+        "type": "string"
+       },
+       "rationale": {
+        "description": "Short factual explanation of how the direction uses the brief, brand, and references.",
+        "maxLength": 1000,
+        "minLength": 1,
+        "title": "Rationale",
+        "type": "string"
+       },
+       "recipe": {
+        "description": "Exactly one typed Runway recipe plan.",
+        "discriminator": {
+         "mapping": {
+          "carousel": "#/$defs/ImagePlan",
+          "direct_video": "#/$defs/DirectVideoPlan",
+          "image": "#/$defs/ImagePlan"
+         },
+         "propertyName": "workflow"
+        },
+        "oneOf": [
+         {
+          "$ref": "#/$defs/ImagePlan"
+         },
+         {
+          "$ref": "#/$defs/DirectVideoPlan"
+         }
+        ],
+        "title": "Recipe"
+       }
+      },
+      "required": [
+       "rationale",
+       "recipe"
+      ],
+      "title": "StudioPlan",
+      "type": "object"
+     },
+     "VideoAspectRatio": {
+      "description": "Studio's intentionally small user-facing aspect-ratio set.",
+      "enum": [
+       "16:9",
+       "9:16",
+       "1:1"
+      ],
+      "title": "VideoAspectRatio",
+      "type": "string"
+     },
+     "VideoResolution": {
+      "description": "Supported output tier; Studio never requests 2K or 4K.",
+      "enum": [
+       "360p",
+       "480p",
+       "720p",
+       "768p",
+       "1080p"
+      ],
+      "title": "VideoResolution",
+      "type": "string"
+     }
+    },
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "content_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "request_id": {
+      "format": "uuid",
+      "title": "Request Id",
+      "type": "string"
+     },
+     "plan": {
+      "$ref": "#/$defs/StudioPlan"
+     }
+    },
+    "required": [
+     "brand_id",
+     "content_id",
+     "request_id",
+     "plan"
+    ],
+    "title": "prepare_draft_mediaArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "content_id": {
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "project_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Project Id"
+     },
+     "studio_url": {
+      "title": "Studio Url",
+      "type": "string"
+     },
+     "phase": {
+      "title": "Phase",
+      "type": "string"
+     },
+     "customer_credits": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Customer Credits"
+     },
+     "quote_expires_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Quote Expires At"
+     }
+    },
+    "required": [
+     "content_id",
+     "studio_url",
+     "phase"
+    ],
+    "title": "PreparedMedia",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "review_draft_media",
+   "title": "Review media for a draft",
+   "description": "Build a Cortex editor link to review one saved video or ordered images for an existing draft.\nUse this to reuse library or generated artwork across drafts. Opening the link shows the latest\ndraft and asks before applying the artwork. Verify saved selections with get_post_draft afterward.\n",
+   "inputSchema": {
+    "properties": {
+     "brand_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Brand Id",
+      "type": "integer"
+     },
+     "content_id": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "title": "Content Id",
+      "type": "integer"
+     },
+     "media_asset_ids": {
+      "items": {
+       "maximum": 2147483647,
+       "minimum": 1,
+       "type": "integer"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Media Asset Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "brand_id",
+     "content_id",
+     "media_asset_ids"
+    ],
+    "title": "review_draft_mediaArguments",
+    "type": "object"
+   },
+   "outputSchema": {
+    "properties": {
+     "result": {
+      "title": "Result",
+      "type": "string"
+     }
+    },
+    "required": [
+     "result"
+    ],
+    "title": "review_draft_mediaOutput",
+    "type": "object"
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "openWorldHint": false
+   }
+  }
+ ]
+}

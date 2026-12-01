@@ -1,0 +1,1 @@
+{"items":[{"brand_id":7,"name":"Brightside Coffee","timezone":"Europe/Lisbon","status":"active"},{"brand_id":9,"name":"Northwind Bikes","timezone":"America/New_York","status":"active"}],"next_offset":null,"selected_brand_id":null,"next_action":"choose_brand","setup_url":null}
