@@ -16,7 +16,7 @@
     "posts"
   ],
   "logo": "assets/logo.png",
-  "skills": "./skills/",
+  "skills": "./claude/skills/",
   "mcpServers": {
     "cortex": {
       "url": "https://marketing-api.cortexkernel.com/mcp",
