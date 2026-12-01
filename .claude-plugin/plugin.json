@@ -17,7 +17,7 @@
     "brand",
     "posts"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://marketing.cortexkernel.com/mcp",
   "supportUrl": "https://github.com/Cortex-Kernel/cortex-plugin/issues",
   "privacyPolicyUrl": "https://cortexkernel.com/privacy",
