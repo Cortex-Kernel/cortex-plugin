@@ -1,7 +1,7 @@
 {
   "name": "cortex-marketing",
   "version": "1.0.0",
-  "description": "Draft posts for your brands in Cortex Marketing: captions, your saved artwork, and new images, carousels and videos prepared in Cortex Studio. Your team reviews and publishes in Cortex.",
+  "description": "Draft posts for your brands in Cortex Marketing: captions and your saved brand artwork. Your team reviews and publishes in Cortex.",
   "author": {
     "name": "Cortex Kernel"
   },
@@ -24,8 +24,7 @@
         "CLIENT_ID": "client_01M8KVQNC85N26WFXCZVTBKEKT",
         "scopes": [
           "marketing.read",
-          "marketing.drafts.write",
-          "marketing.studio.prepare"
+          "marketing.drafts.write"
         ]
       }
     }

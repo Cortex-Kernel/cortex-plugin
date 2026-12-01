@@ -50,3 +50,11 @@ When you sign in, Cortex asks to read your marketing workspace and to edit draft
 ## Development
 
 `claude plugin validate . --profile directory` checks the manifests. `claude plugin eval .` runs the skill's eval suite in `evals/` against mocked Cortex tools (add `--ablation none` to skip the no-plugin comparison).
+
+## OpenAI submission
+
+Upload through the [OpenAI plugin portal](https://platform.openai.com/plugins) with the remote MCP server included. Package root `plugin.json`, `mcp.json`, `skills/`, `assets/`, `README.md` and `LICENSE`; leave out Git metadata and local eval results. The portable manifests supply the OpenAI configuration; no additional Codex manifest is needed.
+
+`plugin.json` includes five positive and three negative review scenarios and release notes. Run these scenarios against a dedicated demo account before submitting; the saved-artwork cases use `cold-brew-bottle-on-counter.jpg` and an editable Instagram cold brew draft. The negative scenarios need both an account with no brand access and a multiple-brand account with no brand selected. Mock eval results do not verify production OAuth, permissions or persistence.
+
+Before final submission, add a reviewer-accessible walkthrough as `extensions.com.openai.review.demo_recording_url`, enter the demo credentials and sign-in instructions privately in the portal, complete domain verification, and resolve the live MCP and skill scan findings. Keep credentials out of the package. See [OpenAI's submission requirements](https://developers.openai.com/plugins/deploy/submission).

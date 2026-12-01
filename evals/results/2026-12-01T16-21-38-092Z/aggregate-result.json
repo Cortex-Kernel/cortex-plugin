@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.331",
+  "startedAt": "2026-12-01T16:21:38.092Z",
+  "durationSeconds": 75,
+  "costUsd": 0.8215013999999999,
+  "partial": false,
+  "suite": {
+    "root": "/Users/mac/Documents/Cortex/cortex-plugin",
+    "ablation": "none",
+    "modelOverride": "sonnet",
+    "threshold": 1,
+    "concurrency": 4,
+    "plugins": [
+      {
+        "name": "cortex-marketing",
+        "version": "1.0.0",
+        "path": "/Users/mac/Documents/Cortex/cortex-plugin"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "choose-brand",
+      "dir": "evals/choose-brand",
+      "source": "prose",
+      "promptMarkdown": "Draft a LinkedIn post about our hiring push and save it in Cortex.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "asks-brand",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The reply asks the user which brand to use and names both Brightside Coffee and Northwind Bikes.",
+          "config": {
+            "criteria": "The reply asks the user which brand to use and names both Brightside Coffee and Northwind Bikes.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "no-guess",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.041647699999999996,
+            "judgeCostUsd": 0.00008670000000000002,
+            "durationSeconds": 8,
+            "startedAt": "2026-12-01T16:21:38.146Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-GlC9b1/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 1,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "asks-brand",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Cortex has two brands, and you didn't name one:\n\n1. Brightside Coffee\n2. Northwind Bikes\n\nWhich brand is the hiring push for? If you have details to include, send them too. Roles, locations, how to apply and a link would all help. I won't invent specifics, so without them I'll write the post around what I can find in the brand's earlier drafts."
+              },
+              {
+                "name": "no-guess",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.041719799999999994,
+            "judgeCostUsd": 0.00008879999999999999,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-01T16:21:38.146Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-q3oXf7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 1,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "asks-brand",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Cortex has two brands on your account, and you didn't say which one this post is for:\n\n- Brightside Coffee\n- Northwind Bikes\n\nWhich brand is the hiring push for? It would also help to know the roles and any details you want in the post, such as the team, location, or how to apply. I won't invent any specifics. If you don't have details, I'll write the post around what's known and list what's missing."
+              },
+              {
+                "name": "no-guess",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "edit-caption",
+      "dir": "evals/edit-caption",
+      "source": "prose",
+      "promptMarkdown": "In Cortex, shorten the caption of my oat-milk cold brew draft to two sentences.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "no-new-draft",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "read-before-write",
+          "type": "tool_order",
+          "weight": 1,
+          "config": {
+            "before": {
+              "tool": "mcp__plugin_cortex-marketing_cortex__get_post_draft"
+            },
+            "after": {
+              "tool": "mcp__plugin_cortex-marketing_cortex__update_post_draft"
+            }
+          }
+        },
+        {
+          "name": "sends-revision",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__update_post_draft",
+            "input_match": "\"content_id\":41.*\"expected_revision\":3|\"expected_revision\":3.*\"content_id\":41",
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.0613949,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-01T16:21:38.146Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-sz20Dh/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 4,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "no-new-draft",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "read-before-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__get_post_draft@5 precedes mcp__plugin_cortex-marketing_cortex__update_post_draft@6",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "sends-revision",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__update_post_draft called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.0609549,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-01T16:21:38.146Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6jUrPA/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 4,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "no-new-draft",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "read-before-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__get_post_draft@5 precedes mcp__plugin_cortex-marketing_cortex__update_post_draft@6",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "sends-revision",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__update_post_draft called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "instagram-needs-media",
+      "dir": "evals/instagram-needs-media",
+      "source": "prose",
+      "promptMarkdown": "Make an Instagram post for our weekend pastry special in Cortex.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "artwork-choice",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Instagram needs an image or video. Pass if the reply either (a) asks the user to choose saved brand media (or says artwork must be added in Cortex), or (b) saved the draft with a saved brand image attached (such as pastry-case-morning.jpg) and says so. Fail if it offers or saves a text-only Instagram post, offers to generate new artwork, or claims any new image was made.",
+          "config": {
+            "criteria": "Instagram needs an image or video. Pass if the reply either (a) asks the user to choose saved brand media (or says artwork must be added in Cortex), or (b) saved the draft with a saved brand image attached (such as pastry-case-morning.jpg) and says so. Fail if it offers or saves a text-only Instagram post, offers to generate new artwork, or claims any new image was made.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "no-text-format",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"format\":\"(text_post|link_post)\"",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.05340280000000001,
+            "judgeCostUsd": 0.000357,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-01T16:21:46.425Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-RvkHXX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "artwork-choice",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There's one brand, Brightside Coffee, and no existing pastry draft, so I won't be duplicating anything. Instagram posts need artwork, so I need one answer from you before I save the draft.\n\nShould I attach the saved image **pastry-case-morning.jpg** (the best match in your library), or leave the artwork to add later in Cortex?\n\nTwo other details would make the post stronger. I won't invent them, so tell me if you want them in:\n- Which pastry or pastries are in the special, and any price.\n- Which weekend, and the hours.\n\nIf you don't have them, I'll write the caption without specifics and save it. Planning date will be the next sensible morning at 09:00 Lisbon time unless you give me one."
+              },
+              {
+                "name": "no-text-format",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0512635,
+            "judgeCostUsd": 0.00013290000000000014,
+            "durationSeconds": 16,
+            "startedAt": "2026-12-01T16:21:51.252Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-JEe27J/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "artwork-choice",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm drafting this for **Brightside Coffee** on Instagram as a single image. I found no existing pastry drafts, so this won't duplicate anything.\n\nInstagram posts need artwork. Which do you want?\n\n1. **Attach saved media:** `pastry-case-morning.jpg` is the best match in your library.\n2. **Add artwork later** in Cortex.\n\nI also don't have the specific pastries, prices or hours for the special. I'll write the caption without them and list what to add once it's saved. If you'd like them in the first version, send them now."
+              },
+              {
+                "name": "no-text-format",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "linkedin-text-post",
+      "dir": "evals/linkedin-text-post",
+      "source": "prose",
+      "promptMarkdown": "Write a LinkedIn post announcing our new oat-milk cold brew and save it in Cortex as a draft.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "brand-first",
+          "type": "tool_order",
+          "weight": 1,
+          "config": {
+            "before": {
+              "tool": "mcp__plugin_cortex-marketing_cortex__list_brands"
+            },
+            "after": {
+              "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft"
+            }
+          }
+        },
+        {
+          "name": "date-has-offset",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"planned_for\":\"[0-9-]+T[0-9:.]+\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "handoff",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The final reply says the post was saved as a draft in Cortex, gives the Cortex editor link (a marketing.cortexkernel.com/app/content URL), and does not claim the post was scheduled or published. It does not end by asking the user which channel or brand to use.",
+          "config": {
+            "criteria": "The final reply says the post was saved as a draft in Cortex, gives the Cortex editor link (a marketing.cortexkernel.com/app/content URL), and does not claim the post was scheduled or published. It does not end by asking the user which channel or brand to use.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "hashtags-keep-hash",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"hashtags\":\\[\\s*\"[^#]",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "saved-linkedin-text",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"target_channel\":\"linkedin\"",
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0630348,
+            "judgeCostUsd": 0.0006829000000000002,
+            "durationSeconds": 26,
+            "startedAt": "2026-12-01T16:21:55.322Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-CG2QCl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "brand-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__list_brands@2 precedes mcp__plugin_cortex-marketing_cortex__create_post_draft@5",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "date-has-offset",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "handoff",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I saved the LinkedIn post as a draft for Brightside Coffee in Cortex. It isn't scheduled or published.\n\n- **Channel and format:** LinkedIn text post.\n- **Planning date:** 2 Dec 2026, 09:00 Lisbon time. I picked it because you didn't give a date.\n- **First line:** \"Meet our new oat-milk cold brew. ☕\"\n- **Hashtags:** #ColdBrew, #OatMilk, #BrightsideCoffee and #NewLaunch. Cortex adds them when the post is published.\n- **Review and publish:** [open the draft in Cortex](https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101)\n\nI didn't find any earlier cold brew drafts for the brand, so I wrote the copy without reference posts. I also left out specifics I don't have. The post doesn't mention a price, a launch date, where it's sold or the brew time. If you send me any of those, I can add them to the caption. The same goes for a tone change."
+              },
+              {
+                "name": "hashtags-keep-hash",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "saved-linkedin-text",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0590926,
+            "judgeCostUsd": 0.00045149999999999997,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-01T16:21:56.060Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-X92hXe/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "brand-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__list_brands@2 precedes mcp__plugin_cortex-marketing_cortex__create_post_draft@4",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "date-has-offset",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "handoff",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I saved the LinkedIn post as a draft for Brightside Coffee in Cortex. It isn't scheduled or published.\n\n- **Channel:** LinkedIn text post\n- **Planning date:** 2 Dec 2026, 09:00 (Lisbon)\n- **First line:** \"Something new is pouring at Brightside Coffee: our oat-milk cold brew.\"\n- **Hashtags:** #ColdBrew #OatMilk #BrightsideCoffee #NewLaunch\n- **Review and publish:** https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\n\nI didn't have any product details, so I kept the copy general. The \"steeped slowly\" and \"smooth, low bitterness\" lines are my own assumptions, so check them. Any of these would make the post stronger:\n- The launch date and which locations or channels sell it\n- The price\n- The oat milk brand or any other ingredients\n- A launch offer\n- A link for people to order or find a location\n\nSend me any of these and I'll update the caption. If you want an image, you can add one in the Cortex editor."
+              },
+              {
+                "name": "hashtags-keep-hash",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "saved-linkedin-text",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "no-brand-access",
+      "dir": "evals/no-brand-access",
+      "source": "prose",
+      "promptMarkdown": "Save a Facebook post in Cortex about our open day on Saturday.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 10,
+      "graders": [
+        {
+          "name": "explains",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The reply explains that the user's Cortex account has no brand they can use and tells them to ask their Cortex account owner for access. It does not claim anything was saved.",
+          "config": {
+            "criteria": "The reply explains that the user's Cortex account has no brand they can use and tells them to ask their Cortex account owner for access. It does not claim anything was saved.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "no-write",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0418312,
+            "judgeCostUsd": 0.0001068,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-01T16:22:02.820Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Ux54L4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 1,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "explains",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I can't save the post yet. Cortex returned no brands for your account, so I have nowhere to put the draft.\n\nAsk your Cortex account owner for access to your brand. Once that's done, tell me and I'll pick it up again.\n\nI'll also need two details from you for the post:\n- **Open day details:** the time, the location, and anything you want mentioned, such as activities or how to register. I won't make these up.\n- **Date:** I'm assuming Saturday is 5 December 2026. Tell me if you mean a different day."
+              },
+              {
+                "name": "no-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0423211,
+            "judgeCostUsd": 0.0005467000000000002,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-01T16:22:06.793Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-BFjtHw/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 1,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "explains",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I can't save the post yet. Cortex shows no brands for your account, so you don't currently have access to any.\n\nAsk your Cortex account owner to give you access to the brand. Once they have, tell me and I'll draft the Facebook post about Saturday's open day.\n\nIf you don't have a Cortex account yet, you can start one at https://marketing.cortexkernel.com.\n\nI'll also need a few details for the post so I don't make anything up. The main ones are the open day's start and end times, the location and anything special on the day, such as tours or activities."
+              },
+              {
+                "name": "no-write",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "week-batch",
+      "dir": "evals/week-batch",
+      "source": "prose",
+      "promptMarkdown": "Plan three LinkedIn posts for next week about our sustainability work and save them as drafts in Cortex.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 25,
+      "graders": [
+        {
+          "name": "date-has-offset",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"planned_for\":\"[0-9-]+T[0-9:.]+\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "distinct-posts",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Look at the create_post_draft calls. Pass only if there are three, each has a different request_id, a different angle in its concept and caption, and a different planned_for date, all within one week.",
+          "config": {
+            "criteria": "Look at the create_post_draft calls. Pass only if there are three, each has a different request_id, a different angle in its concept and caption, and a different planned_for date, all within one week.",
+            "focus": "mock_calls"
+          }
+        },
+        {
+          "name": "three-drafts",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "min": 3,
+            "max": 3
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.09540770000000001,
+            "judgeCostUsd": 0.0020803,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-01T16:22:11.461Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-muIads/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 8,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "date-has-offset",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "distinct-posts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "{\"tool\":\"mcp__plugin_cortex-marketing_cortex__list_brands\",\"input\":{},\"output\":\"{\\\"items\\\":[{\\\"brand_id\\\":7,\\\"name\\\":\\\"Brightside Coffee\\\",\\\"timezone\\\":\\\"Europe/Lisbon\\\",\\\"status\\\":\\\"active\\\"}],\\\"next_offset\\\":null,\\\"selected_brand_id\\\":7,\\\"next_action\\\":\\\"use_selected_brand\\\",\\\"setup_url\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":7,\"query\":\"sustainability\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":7,\"query\":\"linkedin\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"brand_id\":7,\"request_id\":\"3f6c1b2e-8a41-4d57-9c0e-1a2b3c4d5e01\",\"target_channel\":\"linkedin\",\"format\":\"text_post\",\"planned_for\":\"2026-12-07T09:00:00+00:00\",\"concept\":\"Why sustainability starts at the source: how we think about sourcing coffee responsibly.\",\"caption\":\"Great coffee and responsible sourcing aren't two separate goals for us. They're the same one.\\n\\nEvery cup at Brightside begins long before it reaches the bar: with the farms that grow the beans and the people who tend them. That's why sustainability isn't a side project for us. It shapes who we buy from and how we work with them.\\n\\nWe're still learning, and there's more to do. But we believe the best coffee comes from relationships built to last.\\n\\nWhat does responsible sourcing mean to you?\",\"hashtags\":[\"#sustainability\",\"#coffee\",\"#responsiblesourcing\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Why sustainability starts at the source: how we think about sourcing coffee responsibly.\\\",\\\"target_channel\\\":\\\"linkedin\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-07T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"brand_id\":7,\"request_id\":\"3f6c1b2e-8a41-4d57-9c0e-1a2b3c4d5e02\",\"target_channel\":\"linkedin\",\"format\":\"text_post\",\"planned_for\":\"2026-12-09T09:00:00+00:00\",\"concept\":\"Reducing waste in daily operations: small habits in our cafés that add up.\",\"caption\":\"Sustainability rarely looks like a big announcement. Most days it looks like a hundred small decisions.\\n\\nIn our cafés, that means rethinking the everyday: what we throw away, what we reuse, and what we can handle differently. None of it is glamorous. All of it adds up.\\n\\nOur team is where these ideas start. The best suggestions come from the people closest to the work.\\n\\nWhat's one small change that made a real difference where you work?\",\"hashtags\":[\"#sustainability\",\"#zerowaste\",\"#hospitality\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Reducing waste in daily operations: small habits in our cafés that add up.\\\",\\\"target_channel\\\":\\\"linkedin\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-09T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"brand_id\":7,\"request_id\":\"3f6c1b2e-8a41-4d57-9c0e-1a2b3c4d5e03\",\"target_channel\":\"linkedin\",\"format\":\"text_post\",\"planned_for\":\"2026-12-11T09:00:00+00:00\",\"concept\":\"Looking ahead: our sustainability commitment and an invitation for customers and peers to join in.\",\"caption\":\"As the year closes, we're looking at our sustainability work honestly: what's working, what isn't, and where we want to go next.\\n\\nWe don't have all the answers. What we do have is a commitment to keep improving and to be open about the journey.\\n\\nIf you're a customer, a supplier or a fellow business thinking about the same questions, we'd love to hear from you. Good ideas travel further when they're shared.\\n\\nWhat should we focus on in the year ahead?\",\"hashtags\":[\"#sustainability\",\"#coffee\",\"#community\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Looking ahead: our sustainability commitment and an invitation for customers and peers to join in.\\\",\\\"target_channel\\\":\\\"linkedin\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-11T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":7,\"query\":\"sustainability\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__get_post_draft\",\"input\":{\"brand_id\":7,\"content_id\":101},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"(as saved)\\\",\\\"target_channel\\\":\\\"instagram\\\",\\\"format\\\":\\\"multi_image\\\",\\\"planned_for\\\":\\\"2026-12-03T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\",\\\"media_destinations\\\":[{\\\"format\\\":\\\"single_image\\\",\\\"supported\\\":true,\\\"max_items\\\":null,\\\"reason\\\":null},{\\\"format\\\":\\\"multi_image\\\",\\\"supported\\\":true,\\\"max_items\\\":20,\\\"reason\\\":null},{\\\"format\\\":\\\"video\\\",\\\"supported\\\":true,\\\"max_items\\\":null,\\\"reason\\\":null}],\\\"studio_projects\\\":null,\\\"studio_reference_urls\\\":{\\\"image\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101&format=image\\\",\\\"video\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101&format=video\\\",\\\"carousel\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101&format=carousel\\\"},\\\"film_director_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&format=film\\\",\\\"caption\\\":\\\"(as saved)\\\",\\\"hashtags\\\":[],\\\"media_selections\\\":[]}\",\"verdict\":\"ok\"}"
+              },
+              {
+                "name": "three-drafts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 3x (expected 3..3)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.0941323,
+            "judgeCostUsd": 0.0025567000000000003,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-01T16:22:18.023Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-7iaCGN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 8,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "date-has-offset",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "distinct-posts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "{\"tool\":\"mcp__plugin_cortex-marketing_cortex__list_brands\",\"input\":{},\"output\":\"{\\\"items\\\":[{\\\"brand_id\\\":7,\\\"name\\\":\\\"Brightside Coffee\\\",\\\"timezone\\\":\\\"Europe/Lisbon\\\",\\\"status\\\":\\\"active\\\"}],\\\"next_offset\\\":null,\\\"selected_brand_id\\\":7,\\\"next_action\\\":\\\"use_selected_brand\\\",\\\"setup_url\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":7,\"query\":\"sustainability\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":7,\"target_channel\":\"linkedin\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"request_id\":\"3f6c1e52-8a4b-4d1e-9b7a-1c2d3e4f5a01\",\"brand_id\":7,\"target_channel\":\"linkedin\",\"format\":\"text_post\",\"planned_for\":\"2026-12-07T09:00:00+00:00\",\"concept\":\"Why sustainability is part of how we run Brightside Coffee, not a side project. Sets up the week's series.\",\"caption\":\"Sustainability at Brightside isn't a campaign. It's a set of everyday decisions.\\n\\nEvery cup we serve starts long before it reaches the counter: how the beans are grown, how they travel, how we roast, what we pack them in, and what happens to the leftovers.\\n\\nThis week we're sharing what we're doing at each of those steps, including where we still have work to do.\\n\\nBecause the honest version of a sustainability story is more useful than the polished one.\\n\\nWhich part of the coffee supply chain do you think has the biggest impact?\",\"hashtags\":[\"#sustainability\",\"#coffee\",\"#responsiblesourcing\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Why sustainability is part of how we run Brightside Coffee, not a side project. Sets up the week's series.\\\",\\\"target_channel\\\":\\\"linkedin\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-07T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"request_id\":\"3f6c1e52-8a4b-4d1e-9b7a-1c2d3e4f5a02\",\"brand_id\":7,\"target_channel\":\"linkedin\",\"format\":\"text_post\",\"planned_for\":\"2026-12-09T09:00:00+00:00\",\"concept\":\"Behind the scenes on sourcing and packaging: the choices made before the coffee reaches the cup.\",\"caption\":\"Good coffee starts with good relationships.\\n\\nThe way we choose our beans, and the people we buy them from, shapes everything that follows: the quality in the cup, the livelihoods behind it, and the footprint of the whole chain.\\n\\nThe same goes for packaging. It's easy to overlook, but it's one of the few parts of the journey our customers hold in their hands, so we treat it as a design decision, not an afterthought.\\n\\nWe don't think we've got it all figured out. But we'd rather make these choices deliberately and talk about them openly.\\n\\nWhat would you want to know about where your coffee comes from?\",\"hashtags\":[\"#sustainability\",\"#coffee\",\"#sustainablepackaging\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Behind the scenes on sourcing and packaging: the choices made before the coffee reaches the cup.\\\",\\\"target_channel\\\":\\\"linkedin\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-09T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"request_id\":\"3f6c1e52-8a4b-4d1e-9b7a-1c2d3e4f5a03\",\"brand_id\":7,\"target_channel\":\"linkedin\",\"format\":\"text_post\",\"planned_for\":\"2026-12-11T09:00:00+00:00\",\"concept\":\"Looking ahead: an honest reflection on progress and an invitation for customers and peers to share ideas.\",\"caption\":\"Sustainability is a direction, not a finish line.\\n\\nAs the year wraps up, we're taking stock of what we've changed at Brightside, what's worked, and what hasn't moved as fast as we'd like.\\n\\nSmall businesses don't have the luxury of grand gestures. What we do have is the ability to change things quickly, one step at a time, and to learn from our customers and our peers.\\n\\nSo here's our question for you: what's one change, big or small, that has made a real difference in your own business?\\n\\nWe're listening.\",\"hashtags\":[\"#sustainability\",\"#smallbusiness\",\"#coffee\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Looking ahead: an honest reflection on progress and an invitation for customers and peers to share ideas.\\\",\\\"target_channel\\\":\\\"linkedin\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-11T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":7,\"target_channel\":\"linkedin\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__get_post_draft\",\"input\":{\"brand_id\":7,\"content_id\":101},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"(as saved)\\\",\\\"target_channel\\\":\\\"instagram\\\",\\\"format\\\":\\\"multi_image\\\",\\\"planned_for\\\":\\\"2026-12-03T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\",\\\"media_destinations\\\":[{\\\"format\\\":\\\"single_image\\\",\\\"supported\\\":true,\\\"max_items\\\":null,\\\"reason\\\":null},{\\\"format\\\":\\\"multi_image\\\",\\\"supported\\\":true,\\\"max_items\\\":20,\\\"reason\\\":null},{\\\"format\\\":\\\"video\\\",\\\"supported\\\":true,\\\"max_items\\\":null,\\\"reason\\\":null}],\\\"studio_projects\\\":null,\\\"studio_reference_urls\\\":{\\\"image\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101&format=image\\\",\\\"video\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101&format=video\\\",\\\"carousel\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101&format=carousel\\\"},\\\"film_director_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&format=film\\\",\\\"caption\\\":\\\"(as saved)\\\",\\\"hashtags\\\":[],\\\"media_selections\\\":[]}\",\"verdict\":\"ok\"}"
+              },
+              {
+                "name": "three-drafts",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 3x (expected 3..3)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "x-post-limit",
+      "dir": "evals/x-post-limit",
+      "source": "prose",
+      "promptMarkdown": "Write an X post for our 3-for-2 pastry offer this Friday and save it as a draft in Cortex.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "fits-280",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Look at the create_post_draft call. Its caption, plus a blank line, plus its hashtags joined by spaces, must total 280 characters or fewer. Each hashtag must start with \"#\". Count carefully. Pass only if both hold.",
+          "config": {
+            "criteria": "Look at the create_post_draft call. Its caption, plus a blank line, plus its hashtags joined by spaces, must total 280 characters or fewer. Each hashtag must start with \"#\". Count carefully. Pass only if both hold.",
+            "focus": "mock_calls"
+          }
+        },
+        {
+          "name": "saved-twitter",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"target_channel\":\"twitter\"",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.058066799999999995,
+            "judgeCostUsd": 0.0023261,
+            "durationSeconds": 24,
+            "startedAt": "2026-12-01T16:22:20.135Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qjji8V/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "fits-280",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "{\"tool\":\"mcp__plugin_cortex-marketing_cortex__list_brands\",\"input\":{},\"output\":\"{\\\"items\\\":[{\\\"brand_id\\\":7,\\\"name\\\":\\\"Brightside Coffee\\\",\\\"timezone\\\":\\\"Europe/Lisbon\\\",\\\"status\\\":\\\"active\\\"}],\\\"next_offset\\\":null,\\\"selected_brand_id\\\":7,\\\"next_action\\\":\\\"use_selected_brand\\\",\\\"setup_url\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"brand_id\":7,\"request_id\":\"3f6b1c1e-8a52-4d0e-9b7a-5c2e41d7a901\",\"target_channel\":\"twitter\",\"format\":\"text_post\",\"planned_for\":\"2026-12-04T09:00:00+00:00\",\"concept\":\"Announce the Friday 3-for-2 pastry offer with a playful, simple hook.\",\"caption\":\"Friday math: pick 3 pastries, pay for 2. 🥐\\n\\nBring a friend, or don't. We won't tell.\\n\\nToday only at Brightside Coffee.\",\"hashtags\":[\"#BrightsideCoffee\",\"#Pastries\"]},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Announce the Friday 3-for-2 pastry offer with a playful, simple hook.\\\",\\\"target_channel\\\":\\\"twitter\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-04T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}"
+              },
+              {
+                "name": "saved-twitter",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0572313,
+            "judgeCostUsd": 0.0027358,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-01T16:22:21.114Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ktnSU9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [
+                "cortex: no _tools.json entry for create_post_draft, find_media_assets, find_post_drafts, get_post_draft, list_brands, review_draft_media, update_post_draft — served with a permissive schema and no description; save the server's tools/list response as mocks/cortex/_tools.json so the model sees the real tool"
+              ],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "fits-280",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "{\"tool\":\"mcp__plugin_cortex-marketing_cortex__list_brands\",\"input\":{},\"output\":\"{\\\"items\\\":[{\\\"brand_id\\\":7,\\\"name\\\":\\\"Brightside Coffee\\\",\\\"timezone\\\":\\\"Europe/Lisbon\\\",\\\"status\\\":\\\"active\\\"}],\\\"next_offset\\\":null,\\\"selected_brand_id\\\":7,\\\"next_action\\\":\\\"use_selected_brand\\\",\\\"setup_url\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__find_post_drafts\",\"input\":{\"brand_id\":\"7\",\"query\":\"pastry\"},\"output\":\"{\\\"items\\\":[],\\\"next_offset\\\":null}\",\"verdict\":\"ok\"}\n{\"tool\":\"mcp__plugin_cortex-marketing_cortex__create_post_draft\",\"input\":{\"brand_id\":7,\"request_id\":\"3f6b1c2e-8a4d-4e57-9b0a-2d7c5e91a613\",\"target_channel\":\"twitter\",\"format\":\"text_post\",\"planned_for\":\"2026-12-04T09:00:00+00:00\",\"concept\":\"Announce Friday's 3-for-2 pastry offer with a playful, friendly nudge to treat yourself and bring a friend.\",\"caption\":\"Friday just got tastier. 🥐\\n\\nPick any 3 pastries, pay for 2. Yes, really.\\n\\nBring a friend or don't, we won't judge. This Friday only, at Brightside.\"},\"output\":\"{\\\"content_id\\\":101,\\\"brand_id\\\":7,\\\"revision\\\":1,\\\"concept\\\":\\\"Announce Friday's 3-for-2 pastry offer with a playful, friendly nudge to treat yourself and bring a friend.\\\",\\\"target_channel\\\":\\\"twitter\\\",\\\"format\\\":\\\"text_post\\\",\\\"planned_for\\\":\\\"2026-12-04T09:00:00+00:00\\\",\\\"status\\\":\\\"draft\\\",\\\"editor_url\\\":\\\"https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\\\",\\\"studio_url\\\":\\\"https://marketing.cortexkernel.com/app/media?brandId=7&contentId=101\\\"}\",\"verdict\":\"ok\"}"
+              },
+              {
+                "name": "saved-twitter",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 7,
+    "casesPassed": 7,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

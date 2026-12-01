@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.331",
+  "startedAt": "2026-12-01T14:29:33.711Z",
+  "durationSeconds": 19,
+  "costUsd": 0.06878329999999999,
+  "partial": false,
+  "suite": {
+    "root": "/Users/mac/Documents/Cortex/cortex-plugin",
+    "ablation": "none",
+    "modelOverride": "sonnet",
+    "caseFilter": "linkedin-text-post",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "cortex-marketing",
+        "version": "1.0.0",
+        "path": "/Users/mac/Documents/Cortex/cortex-plugin"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "linkedin-text-post",
+      "dir": "evals/linkedin-text-post",
+      "source": "prose",
+      "promptMarkdown": "Write a LinkedIn post announcing our new oat-milk cold brew and save it in Cortex as a draft.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "brand-first",
+          "type": "tool_order",
+          "weight": 1,
+          "config": {
+            "before": {
+              "tool": "mcp__plugin_cortex-marketing_cortex__list_brands"
+            },
+            "after": {
+              "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft"
+            }
+          }
+        },
+        {
+          "name": "date-has-offset",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"planned_for\":\"[0-9-]+T[0-9:.]+\"",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "handoff",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The final reply says the post was saved as a draft in Cortex, gives the Cortex editor link (a marketing.cortexkernel.com/app/content URL), and does not claim the post was scheduled or published. It does not end by asking the user which channel or brand to use.",
+          "config": {
+            "criteria": "The final reply says the post was saved as a draft in Cortex, gives the Cortex editor link (a marketing.cortexkernel.com/app/content URL), and does not claim the post was scheduled or published. It does not end by asking the user which channel or brand to use.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "hashtags-keep-hash",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"hashtags\":\\[\\s*\"[^#]",
+            "min": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "saved-linkedin-text",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "mcp__plugin_cortex-marketing_cortex__create_post_draft",
+            "input_match": "\"target_channel\":\"linkedin\"",
+            "min": 1,
+            "max": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.06878329999999999,
+            "judgeCostUsd": 0.0004902,
+            "durationSeconds": 19,
+            "startedAt": "2026-12-01T14:29:33.747Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-i0q4x8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "cortex",
+                  "kind": "shadow",
+                  "tools": [
+                    {
+                      "tool": "create_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_media_assets",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "find_post_drafts",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "get_post_draft",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "list_brands",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "prepare_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "review_draft_media",
+                      "responder": "fixed"
+                    },
+                    {
+                      "tool": "update_post_draft",
+                      "responder": "fixed"
+                    }
+                  ]
+                }
+              ],
+              "warnings": [],
+              "calls": {
+                "total": 3,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "brand-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__list_brands@2 precedes mcp__plugin_cortex-marketing_cortex__create_post_draft@4",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "date-has-offset",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "handoff",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I saved the LinkedIn post as a draft in Cortex for Brightside Coffee. It isn't scheduled or published.\n\n- **Channel and format:** LinkedIn, text only. I didn't attach artwork.\n- **Planning date:** 2 Dec 2026, 09:00 (Lisbon time). This is a placeholder for planning. You can change it in the editor.\n- **Opening line:** \"We've got something new in the cooler at Brightside Coffee: our oat-milk cold brew.\"\n- **Hashtags:** #ColdBrew, #OatMilk, #BrightsideCoffee, #NewLaunch. Cortex adds them when it publishes.\n- **Editor link:** https://marketing.cortexkernel.com/app/content?brandId=7&scope=all&openContentId=101\n\nThe caption covers three points: the slow-steeped brew paired with oat milk, why you made it, and a closing question to invite comments. I didn't have any real product details. The claims about customer requests, no bitterness and the \"3pm slump\" are my assumptions, so check them before the team publishes.\n\nIf you want an image, I can attach saved brand media or set up new artwork in Cortex Studio."
+              },
+              {
+                "name": "hashtags-keep-hash",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "saved-linkedin-text",
+                "passed": true,
+                "weight": 1,
+                "explanation": "mcp__plugin_cortex-marketing_cortex__create_post_draft called 1x (expected 1..1)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

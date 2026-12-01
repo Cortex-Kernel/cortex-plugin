@@ -8,8 +8,15 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "provided", "clientId": "client_01M8KVQMS0Z1PRETZV5JFAATR7", "tokenEndpointAuthMethod": "none" },
-            "baseScopes": ["marketing.read", "marketing.drafts.write", "marketing.studio.prepare"]
+            "client": {
+              "mode": "provided",
+              "clientId": "client_01M8KVQMS0Z1PRETZV5JFAATR7",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": [
+              "marketing.read",
+              "marketing.drafts.write"
+            ]
           }
         }
       }

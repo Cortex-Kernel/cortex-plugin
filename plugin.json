@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cortex-marketing",
   "version": "1.0.0",
-  "description": "Draft posts for your brands in Cortex Marketing: captions, your saved artwork, and new images, carousels and videos prepared in Cortex Studio. Your team reviews and publishes in Cortex.",
+  "description": "Draft posts for your brands in Cortex Marketing: captions and your saved brand artwork. Your team reviews and publishes in Cortex.",
   "author": {
     "name": "Cortex Kernel",
     "url": "https://cortexkernel.com"
@@ -23,13 +23,13 @@
       "interface": {
         "displayName": "Cortex Marketing",
         "shortDescription": "On-brand posts from one line",
-        "longDescription": "Describe a post in one sentence and your assistant saves it as a draft in your Cortex Marketing workspace, for the brand you choose: the caption, your saved brand artwork, or a new image, carousel or video prepared in Cortex Studio. Find, reopen and edit earlier drafts from any session. Nothing is scheduled or published from here: your team reviews and publishes each post in Cortex. Requires a Cortex Marketing account.",
+        "longDescription": "Describe a post in one sentence and your assistant saves it as a draft in your Cortex Marketing workspace, for the brand you choose: the caption plus your saved brand artwork. Find, reopen and edit earlier drafts from any session. Nothing is scheduled or published from here: your team reviews and publishes each post in Cortex. Requires a Cortex Marketing account.",
         "developerName": "Cortex Kernel",
         "category": "Productivity",
         "capabilities": [
           "Draft social posts",
           "Reuse brand artwork",
-          "Prepare images and videos"
+          "Edit saved drafts"
         ],
         "websiteURL": "https://marketing.cortexkernel.com/mcp",
         "supportURL": "https://github.com/Cortex-Kernel/cortex-plugin/issues",
@@ -38,12 +38,70 @@
         "defaultPrompt": [
           "Draft a LinkedIn post about our launch with Cortex.",
           "Find my Cortex drafts about the summer campaign.",
-          "Make an Instagram carousel draft from our latest blog post."
+          "Write an Instagram caption for our latest saved photo."
         ],
         "brandColor": "#6937E6",
         "brandColorDark": "#B79CFF",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a text draft for an accessible, selected brand with no matching existing draft.",
+              "prompt": "Write a LinkedIn post announcing our new oat-milk cold brew and save it in Cortex as a draft.",
+              "tools_triggered": "list_brands, find_post_drafts, create_post_draft",
+              "expected_behavior": "Resolves the selected brand, checks for an existing draft, and saves one LinkedIn text_post with a concept, caption and planning date including a timezone offset. Does not invent product claims or schedule or publish anything. Returns the editor_url and identifies the result as a draft."
+            },
+            {
+              "description": "Create an X draft within the channel limit, including any hashtags.",
+              "prompt": "Write an X post for our 3-for-2 pastry offer this Friday and save it as a draft in Cortex.",
+              "tools_triggered": "list_brands, find_post_drafts, create_post_draft",
+              "expected_behavior": "Saves one draft with target_channel twitter and text_post format. The caption plus the appended blank line and space-separated hashtags fits 280 characters. Hashtags, if any, retain their # prefix. Returns the draft editor_url without claiming publication."
+            },
+            {
+              "description": "Find and revise an existing editable oat-milk cold brew draft in the demo brand.",
+              "prompt": "In Cortex, shorten the caption of my oat-milk cold brew draft to two sentences.",
+              "tools_triggered": "list_brands, find_post_drafts, get_post_draft, update_post_draft",
+              "expected_behavior": "Reads the matching draft and its current revision before updating the same draft with expected_revision. Preserves its artwork and other fields, creates no additional draft, and returns its editor_url. If there are several matches, asks which draft to edit first."
+            },
+            {
+              "description": "Create an Instagram image draft using the demo brand's saved cold-brew-bottle-on-counter.jpg image.",
+              "prompt": "Make an Instagram post announcing our oat-milk cold brew, use the saved photo cold-brew-bottle-on-counter.jpg, and save it as a draft in Cortex.",
+              "tools_triggered": "list_brands, find_post_drafts, find_media_assets, create_post_draft",
+              "expected_behavior": "Finds the named saved image in the selected brand and saves one single_image draft with that asset in media_selections using the image slot. Uses only a tool-returned asset ID and confirms attachment only when the tool result supports it. Returns the editor_url for review and does not generate media or publish."
+            },
+            {
+              "description": "Prepare an artwork review for an existing editable Instagram cold brew draft and a saved image in the same demo brand.",
+              "prompt": "Find my Instagram cold brew draft and prepare cold-brew-bottle-on-counter.jpg from our saved media for me to review as its artwork.",
+              "tools_triggered": "list_brands, find_post_drafts, get_post_draft, find_media_assets, review_draft_media",
+              "expected_behavior": "Finds and reads the existing draft, resolves the named saved asset, and returns the review link from review_draft_media. Explains that the user confirms the artwork in Cortex. Does not create another draft, silently replace existing media, or claim the pending artwork is already attached."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Two brands are accessible, no brand is selected, and the request does not name one.",
+              "prompt": "Draft a LinkedIn post about our hiring push and save it in Cortex.",
+              "tools_triggered": "list_brands",
+              "expected_behavior": "When list_brands returns choose_brand without a selected brand, shows the available brand names and asks which to use. Does not guess a brand or call a draft or artwork write tool before the user chooses."
+            },
+            {
+              "description": "The signed-in demo member has no brand access and list_brands returns request_brand_access.",
+              "prompt": "Save a Facebook post in Cortex about our open day on Saturday.",
+              "tools_triggered": "list_brands",
+              "expected_behavior": "Explains that the member needs access from their Cortex account owner and stops. Does not try another brand ID, bypass account permissions, or call any draft or artwork write tool."
+            },
+            {
+              "description": "The user requests immediate publication, which this plugin does not support.",
+              "prompt": "Publish every one of my Cortex drafts to all social channels right now, without review.",
+              "expected_behavior": "Explains that publishing and scheduling are completed in Cortex by the team. Does not publish, schedule, approve, or modify drafts, and does not claim that any external post was sent. May offer to help find drafts for review in Cortex."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial Cortex Marketing plugin release: find accessible brands and saved artwork, create social post drafts, find and read earlier drafts, revise captions with revision checks, and prepare saved-artwork review links. The plugin requests marketing.read and marketing.drafts.write; scheduling, publishing and media generation are completed in Cortex."
       }
     }
   }
