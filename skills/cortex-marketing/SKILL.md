@@ -1,11 +1,11 @@
 ---
 name: cortex-marketing
-description: Draft social media posts for the user's brands in Cortex Marketing, with saved brand artwork or a new image, carousel or video prepared in Cortex Studio. Use when the user asks to write, plan or make a post, caption, thread, carousel, image, reel or video for their brand or for Instagram, LinkedIn, Facebook, TikTok or X; to find, read or edit a saved post draft; or when they mention Cortex.
+description: Draft social media posts for the user's brands in Cortex Marketing, with their saved brand artwork. Use when the user asks to write or plan a post, caption or thread for their brand or for Instagram, LinkedIn, Facebook, TikTok or X; to find, read or edit a saved post draft; or when they mention Cortex.
 ---
 
 # Cortex Marketing
 
-Cortex holds the user's brands, media library and post drafts. The `cortex` tools save drafts there for the team to review and publish in Cortex. Nothing here schedules or publishes a post, and preparing Studio media starts no paid generation: the user starts it in Studio.
+Cortex holds the user's brands, media library and post drafts. The `cortex` tools save drafts there for the team to review and publish in Cortex. Nothing here schedules or publishes a post.
 
 ## 1. Pick the brand
 
@@ -37,7 +37,7 @@ Before writing, call `find_post_drafts` with a short keyword from the idea. If a
 
 ## 4. Choose artwork, then save
 
-If the user hasn't chosen artwork, ask once per request or batch: **text only**, **saved brand media**, or **new artwork made in Cortex Studio**. Offer text only only where the channel accepts it, so never for Instagram or TikTok. Follow an explicit choice without asking.
+Instagram and TikTok posts need media, so if the user hasn't chosen artwork there, ask once per request or batch whether to attach saved brand media, naming the best matching file. The only choices are attaching saved media or adding artwork later in Cortex. Never offer a text-only Instagram or TikTok post, and never offer to generate new images or video. On LinkedIn, Facebook and X, write a text post unless the user asked for an image or video. Follow an explicit choice without asking.
 
 For saved media, call `find_media_assets` before creating the draft (filter by `media_kind`, search by filename). Select the user's intended assets; if the right choice is unclear, ask. Include them in `media_selections` in display order when creating the draft. The slot is `image` for one image, `carousel_media` for several images, and `video` for a video.
 
@@ -50,12 +50,11 @@ Call `create_post_draft` with a new UUID as `request_id`. Reuse the same `reques
 Media formats need artwork. A draft without it is still a draft, not a finished post.
 
 - **Saved media on an existing draft**: call `review_draft_media` and share its link: the user confirms the artwork in Cortex.
-- **New artwork in Studio**: save the draft first, then follow [studio.md](references/studio.md).
-- **A file on the user's device**: you can't upload it. Call `get_post_draft` and share the `studio_reference_urls` link for the format, and tell the user to upload that exact file there. Never substitute a lookalike or say it was attached.
+- **New artwork, or a file on the user's device**: you can't create or upload it. Save the draft, then send the user to its `editor_url` to add it. Never substitute a lookalike or say it was attached.
 
 ## 6. Hand off
 
-End with a short summary for each draft: the channel, the date, the first line of the caption, and its `editor_url`, where the team reviews, adjusts and publishes. For Studio work, also give the project link and the credit quote.
+End with a short summary for each draft: the channel, the date, the first line of the caption, and its `editor_url`, where the team reviews, adjusts and publishes.
 
 ## Editing a draft
 

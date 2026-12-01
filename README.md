@@ -1,6 +1,6 @@
 # Cortex Marketing
 
-Draft social posts for your brands from Claude, ChatGPT, Codex, Cursor or Grok Bot. Describe a post in a sentence and your assistant saves it as a draft in your Cortex Marketing workspace: the caption, your saved brand artwork, or a new image, carousel or video prepared in Cortex Studio. You can find and edit earlier drafts from any session.
+Draft social posts for your brands from Claude, ChatGPT, Codex, Cursor or Grok Bot. Describe a post in a sentence and your assistant saves it as a draft in your Cortex Marketing workspace: the caption and your saved brand artwork. You can find and edit earlier drafts from any session.
 
 Nothing is scheduled or published from your assistant. Your team reviews and publishes each post in Cortex.
 
@@ -37,12 +37,11 @@ Choose **Add plugin** and sign in with your Cortex account.
 | `find_post_drafts`, `get_post_draft` | Finds and reads saved drafts |
 | `create_post_draft` | Saves a new draft for review |
 | `update_post_draft` | Replaces a draft's caption |
-| `prepare_draft_media` | Prepares an image, carousel or video in Cortex Studio for you to start |
 | `review_draft_media` | Links saved artwork to a draft for you to review |
 
 ## Access
 
-When you sign in, Cortex asks for three permissions: read your marketing workspace, edit drafts, and prepare Studio projects. Your role in the Cortex account still applies, so the assistant can never do more than you can. Disconnect anytime from your assistant's settings.
+When you sign in, Cortex asks to read your marketing workspace and to edit drafts. Your role in the Cortex account still applies, so the assistant can never do more than you can. Disconnect anytime from your assistant's settings.
 
 - [Privacy policy](https://cortexkernel.com/privacy)
 - [Terms](https://cortexkernel.com/terms)

@@ -2,7 +2,7 @@
   "name": "cortex-marketing",
   "displayName": "Cortex Marketing",
   "version": "1.0.0",
-  "description": "Draft posts for your brands in Cortex Marketing: captions, your saved artwork, and new images, carousels and videos prepared in Cortex Studio. Your team reviews and publishes in Cortex.",
+  "description": "Draft posts for your brands in Cortex Marketing: write captions, attach your saved artwork and find or edit earlier drafts. Your team reviews and publishes in Cortex.",
   "author": {
     "name": "Cortex Kernel",
     "url": "https://cortexkernel.com"
@@ -29,7 +29,7 @@
       "oauth": {
         "clientId": "client_01M8KVQP6RGKFJM6ANHWZBEKJ9",
         "callbackPort": 19878,
-        "scopes": "marketing.read marketing.drafts.write marketing.studio.prepare"
+        "scopes": "marketing.read marketing.drafts.write"
       }
     }
   }
