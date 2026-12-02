@@ -32,12 +32,12 @@ Choose **Add plugin** and sign in with your Cortex account.
 
 | Tool | What it does |
 |---|---|
-| `list_brands` | Lists the brands your account can use |
+| `find_brands` | Lists the brands your account can use |
 | `find_media_assets` | Finds saved artwork in a brand's library |
 | `find_post_drafts`, `get_post_draft` | Finds and reads saved drafts |
 | `create_post_draft` | Saves a new draft for review |
-| `update_post_draft` | Replaces a draft's caption |
-| `review_draft_media` | Links saved artwork to a draft for you to review |
+| `update_post_draft_caption` | Replaces a draft's caption |
+| `preview_post_draft_media` | Links saved artwork to a draft for you to review |
 
 ## Access
 

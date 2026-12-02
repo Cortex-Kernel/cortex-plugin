@@ -9,7 +9,7 @@ Cortex holds the user's brands, media library and post drafts. The `cortex` tool
 
 ## 1. Pick the brand
 
-Call `list_brands` first and follow its `next_action`:
+Call `find_brands` first and follow its `next_action`:
 
 - `use_selected_brand`: use `selected_brand_id`.
 - `choose_brand`: if the user named a brand, match it by name. Otherwise show the names and ask.
@@ -49,7 +49,7 @@ Call `create_post_draft` with a new UUID as `request_id`. Reuse the same `reques
 
 Media formats need artwork. A draft without it is still a draft, not a finished post.
 
-- **Saved media on an existing draft**: call `review_draft_media` and share its link: the user confirms the artwork in Cortex.
+- **Saved media on an existing draft**: call `preview_post_draft_media` and share its link: the user confirms the artwork in Cortex.
 - **New artwork, or a file on the user's device**: you can't create or upload it. Save the draft, then send the user to its `editor_url` to add it. Never substitute a lookalike or say it was attached.
 
 ## 6. Hand off
@@ -58,7 +58,7 @@ End with a short summary for each draft: the channel, the date, the first line o
 
 ## Editing a draft
 
-Call `get_post_draft` for the current caption and `revision`, then `update_post_draft` with `expected_revision`. It replaces the caption only and keeps the artwork. To change the channel, format or date, send the user to the draft's `editor_url`. On a `conflict` error, someone changed the draft meanwhile: read it again, show what changed, and ask before you write.
+Call `get_post_draft` for the current caption and `revision`, then `update_post_draft_caption` with `expected_revision`. It replaces the caption only and keeps the artwork. To change the channel, format or date, send the user to the draft's `editor_url`. On a `conflict` error, someone changed the draft meanwhile: read it again, show what changed, and ask before you write.
 
 ## Errors
 
