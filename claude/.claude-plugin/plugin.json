@@ -25,7 +25,7 @@
   "mcpServers": {
     "cortex": {
       "type": "http",
-      "url": "https://marketing-api.cortexkernel.com/mcp",
+      "url": "https://marketing-api.cortexkernel.com/claude/mcp",
       "oauth": {
         "clientId": "client_01M8KVQP6RGKFJM6ANHWZBEKJ9",
         "callbackPort": 19878,
