@@ -66,7 +66,7 @@ Every tool error starts with a code:
 
 - `not_found`: the draft isn't an editable draft in this brand. It may have been sent for approval, scheduled or published, and those can only be changed in Cortex.
 - `conflict`: reread the draft. Never retry blindly.
-- `insufficient_scope`: the connection lacks access. Ask the user to reconnect Cortex in their assistant's connector settings and approve all requested access.
+- `insufficient_scope`: the connection lacks access. Explain which permission this action needs. The user can approve that permission in their assistant or continue with the access they already granted.
 - A field error (for example on `format` or `plan`): the message says what to change. Fix that field and retry with the same `request_id`.
 - `unexpected_error`: retry once, then tell the user it failed. Don't invent a result.
 
