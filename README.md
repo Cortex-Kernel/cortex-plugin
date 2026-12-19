@@ -55,7 +55,7 @@ The Claude plugin lives in `claude/`, so the Claude directory scans only that fo
 
 ## OpenAI submission
 
-Upload through the [OpenAI plugin portal](https://platform.openai.com/plugins) with the remote MCP server included. Build the package from the repository root: `mkdir stage && cp -R plugin.json mcp.json assets README.md LICENSE stage/ && cp -R claude/skills stage/skills && (cd stage && zip -r ../cortex-marketing.zip .)`. The portable manifests supply the OpenAI configuration; no additional Codex manifest is needed.
+Upload through the [OpenAI plugin portal](https://platform.openai.com/plugins) with the remote MCP server included. Build the package from the repository root: `mkdir -p stage/claude && cp -R plugin.json mcp.json assets README.md LICENSE stage/ && cp -R claude/skills stage/claude/skills && (cd stage && zip -r ../cortex-marketing.zip .)`. The portable manifests supply the OpenAI configuration; no additional Codex manifest is needed.
 
 `plugin.json` includes five positive and three negative review scenarios and release notes. Run these scenarios against a dedicated demo account before submitting; the saved-artwork cases use `cold-brew-bottle-on-counter.jpg` and an editable Instagram cold brew draft. The negative scenarios need both an account with no brand access and a multiple-brand account with no brand selected. Mock eval results do not verify production OAuth, permissions or persistence.
 

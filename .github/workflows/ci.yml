@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate-manifests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate plugin manifests and referenced paths
+        run: |
+          node <<'EOF'
+          const fs = require("node:fs");
+          const path = require("node:path");
+
+          const repoRoot = process.cwd();
+          const requiredManifests = [
+            "plugin.json",
+            "mcp.json",
+            ".cursor-plugin/plugin.json",
+            ".claude-plugin/marketplace.json",
+            "claude/.claude-plugin/plugin.json",
+          ];
+
+          const pathKeys = new Set([
+            "onboardingSkill",
+            "skills",
+            "logo",
+            "composerIcon",
+            "icon",
+            "source",
+            "licenseFile",
+            "apps",
+            "hooks",
+            "agents",
+            "commands",
+          ]);
+
+          const errors = [];
+          let checkedPaths = 0;
+
+          function fail(message) {
+            errors.push(message);
+          }
+
+          function findJsonFiles(dir, out = []) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (entry.name === ".git") continue;
+              const full = path.join(dir, entry.name);
+              const rel = path.relative(repoRoot, full).split(path.sep).join("/");
+              if (rel === "claude/evals/results" || rel.startsWith("claude/evals/results/")) continue;
+              if (entry.isDirectory()) {
+                findJsonFiles(full, out);
+              } else if (entry.isFile() && entry.name.endsWith(".json")) {
+                out.push(rel);
+              }
+            }
+            return out;
+          }
+
+          function manifestBaseDir(relPath) {
+            // Subdirectory Claude plugins (e.g. claude/.claude-plugin/plugin.json) resolve paths from their plugin root.
+            const match = relPath.match(/^(.+)\/\.claude-plugin\/plugin\.json$/);
+            return match ? path.join(repoRoot, match[1]) : repoRoot;
+          }
+
+          function checkRelativePath(manifestRel, keyPath, rawValue, baseDir, keyName) {
+            if (/^https?:\/\//i.test(rawValue)) return;
+            const resolved = path.resolve(baseDir, rawValue);
+            const relFromRoot = path.relative(repoRoot, resolved);
+            checkedPaths += 1;
+
+            if (relFromRoot.startsWith("..") || path.isAbsolute(relFromRoot)) {
+              fail(`${manifestRel} (${keyPath}): path escapes repository root: ${rawValue}`);
+              return;
+            }
+            if (!fs.existsSync(resolved)) {
+              fail(`${manifestRel} (${keyPath}): referenced path does not exist: ${rawValue}`);
+              return;
+            }
+            if (keyName === "skills") {
+              if (!fs.statSync(resolved).isDirectory()) {
+                fail(`${manifestRel} (${keyPath}): skills path is not a directory: ${rawValue}`);
+                return;
+              }
+              const skillEntries = fs
+                .readdirSync(resolved, { withFileTypes: true })
+                .filter((e) => e.isDirectory() && fs.existsSync(path.join(resolved, e.name, "SKILL.md")));
+              if (skillEntries.length === 0) {
+                fail(`${manifestRel} (${keyPath}): no <skill>/SKILL.md found under ${rawValue}`);
+              }
+            }
+          }
+
+          function walk(value, manifestRel, baseDir, keyPath = "", keyName = "") {
+            if (typeof value === "string") {
+              const looksRelative = value.startsWith("./") || value.startsWith("../");
+              if (looksRelative || pathKeys.has(keyName)) {
+                checkRelativePath(manifestRel, keyPath, value, baseDir, keyName);
+              }
+              return;
+            }
+            if (Array.isArray(value)) {
+              value.forEach((item, index) => walk(item, manifestRel, baseDir, `${keyPath}[${index}]`, keyName));
+              return;
+            }
+            if (value && typeof value === "object") {
+              for (const [key, child] of Object.entries(value)) {
+                const nextPath = keyPath ? `${keyPath}.${key}` : key;
+                walk(child, manifestRel, baseDir, nextPath, key);
+              }
+            }
+          }
+
+          for (const rel of requiredManifests) {
+            if (!fs.existsSync(path.join(repoRoot, rel))) {
+              fail(`Missing required manifest: ${rel}`);
+            }
+          }
+
+          const jsonFiles = findJsonFiles(repoRoot).sort();
+          for (const rel of jsonFiles) {
+            const full = path.join(repoRoot, rel);
+            let parsed;
+            try {
+              parsed = JSON.parse(fs.readFileSync(full, "utf8"));
+            } catch (err) {
+              fail(`${rel}: invalid JSON (${err.message})`);
+              continue;
+            }
+
+            const baseDir = manifestBaseDir(rel);
+            walk(parsed, rel, baseDir);
+
+            if (parsed && typeof parsed === "object" && typeof parsed.license === "string" && parsed.license.trim()) {
+              const licensePath = path.join(baseDir, "LICENSE");
+              checkedPaths += 1;
+              if (!fs.existsSync(licensePath)) {
+                fail(`${rel} (license): LICENSE file missing in ${path.relative(repoRoot, baseDir) || "."}`);
+              }
+            }
+          }
+
+          // Validate relative markdown links inside SKILL.md files.
+          function checkSkillLinks(dir) {
+            if (!fs.existsSync(dir)) return;
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                checkSkillLinks(full);
+              } else if (entry.isFile() && entry.name === "SKILL.md") {
+                const content = fs.readFileSync(full, "utf8");
+                for (const match of content.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+                  const target = match[1].split("#")[0].trim();
+                  if (!target || /^(https?:|mailto:)/i.test(target)) continue;
+                  const resolved = path.resolve(path.dirname(full), target);
+                  checkedPaths += 1;
+                  if (!fs.existsSync(resolved)) {
+                    fail(`${path.relative(repoRoot, full)}: broken relative link: ${target}`);
+                  }
+                }
+              }
+            }
+          }
+          checkSkillLinks(path.join(repoRoot, "claude", "skills"));
+
+          if (errors.length > 0) {
+            for (const error of errors) console.error(`ERROR: ${error}`);
+            process.exit(1);
+          }
+
+          console.log(`Validated ${jsonFiles.length} JSON manifests and ${checkedPaths} referenced paths.`);
+          EOF

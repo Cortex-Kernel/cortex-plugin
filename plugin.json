@@ -19,7 +19,7 @@
   ],
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/cortex-marketing/SKILL.md",
+      "onboardingSkill": "./claude/skills/cortex-marketing/SKILL.md",
       "interface": {
         "displayName": "Cortex Marketing",
         "shortDescription": "On-brand posts from one line",
